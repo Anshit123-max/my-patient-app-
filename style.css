@@ -1,0 +1,121 @@
+body {
+  font-family: Arial;
+  margin: 0;
+  background: #0b0f1a;
+  color: #e0e6ed;
+}
+
+header {
+  background: #111827;
+  color: #00e5ff;
+  padding: 15px;
+  text-align: center;
+  font-size: 22px;
+  border-bottom: 2px solid #00e5ff;
+}
+
+.container {
+  padding: 15px;
+}
+
+/* Search */
+#searchInput {
+  padding: 10px;
+  width: 95%;
+  margin-bottom: 10px;
+  border-radius: 5px;
+  border: none;
+  background: #181522;
+  color: white;
+}
+
+/* Card */
+.card {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: #111827;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 12px;
+  border-left: 5px solid #00e5ff;
+}
+
+/* Status */
+.status-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.normal {
+  background: #00c853;
+}
+
+.critical {
+  background: #ff1744;
+}
+
+/* Inputs */
+input, select {
+  padding: 6px;
+  background: #1f2937;
+  border: none;
+  color: white;
+  border-radius: 5px;
+}
+
+/* Buttons */
+button {
+  padding: 8px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.add-btn {
+  background: #00c853;
+  color: black;
+}
+
+.delete-btn {
+  background: #ff1744;
+  color: white;
+}
+
+/* Heart */
+.heart {
+  font-weight: bold;
+  color: #00e5ff;
+  animation: pulse 1s infinite;
+}
+
+/* Alert blink */
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.alert {
+  animation: blink 0.7s infinite;
+  color: #ff1744 !important;
+}
+
+/* Pulse animation */
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+/* Graph */
+#chartContainer {
+  margin-top: 20px;
+  background: #111827;
+  padding: 10px;
+  border-radius: 10px;
+}

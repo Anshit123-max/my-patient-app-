@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Patient App</title>
+
+  <!-- Link CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<header>🏥 My Patient Monitoring System</header>
+
+<div class="container">
+
+  <!-- Search -->
+  <input id="searchInput" onkeyup="searchPatient()" placeholder="Search patient...">
+
+  <!-- Buttons -->
+  <button class="add-btn" onclick="addPatient()">+ Add Patient</button>
+  <button onclick="connectBluetooth()">Connect Device</button>
+  <button onclick="startHeartSimulation()">Start Monitor</button>
+
+  <!-- Patient List -->
+  <div id="patientList"></div>
+
+  <!-- Graph -->
+  <div id="chartContainer">
+    <canvas id="bpmChart"></canvas>
+  </div>
+
+</div>
+
+<!-- Graph Script -->
+<script>
+let bpmData = [];
+let labels = [];
+
+const ctx = document.getElementById('bpmChart').getContext('2d');
+
+const chart = new Chart(ctx, {
+  type: 'line',
+  data: {
+    labels: labels,
+    datasets: [{
+      label: 'Heart Rate (BPM)',
+      data: bpmData,
+      borderWidth: 2
+    }]
+  }
+});
+
+function updateGraph(rate) {
+  if (bpmData.length > 10) {
+    bpmData.shift();
+    labels.shift();
+  }
+
+  bpmData.push(rate);
+  labels.push('');
+
+  chart.update();
+}
+</script>
+
+<!-- Your JS -->
+<script src="app.js"></script>
+
+</body>
+</html>
